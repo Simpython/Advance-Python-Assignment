@@ -1,0 +1,237 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyOgwQqjlvXBLXS8phnpfW7D",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/Simpython/Advance-Python-Assignment/blob/main/APA\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Q1. Create a file that contains 1000 lines of random strings."
+      ],
+      "metadata": {
+        "id": "rLUMR7Kwkxmu"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import random\n",
+        "import string\n",
+        "\n",
+        "filename = \"random_strings.txt\"\n",
+        "\n",
+        "with open(filename, \"w\") as file:\n",
+        "    for _ in range(1000):\n",
+        "        length = random.randint(10, 30)\n",
+        "        random_string = ''.join(\n",
+        "            random.choices(string.ascii_letters + string.digits, k=length)\n",
+        "        )\n",
+        "        file.write(random_string + \"\\n\")\n",
+        "\n",
+        "print(f\"Created {filename} with 1000 random strings.\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "q6ABTaZOkoRG",
+        "outputId": "86a47971-3e39-4641-d464-a9050289987c"
+      },
+      "execution_count": 3,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Created random_strings.txt with 1000 random strings.\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Q 2. Create a file that contains multiple lines of random strings and file size must be 5 MB."
+      ],
+      "metadata": {
+        "id": "vBjGJX0wlSZd"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import random\n",
+        "import string\n",
+        "\n",
+        "FILE_NAME = \"random_strings_5mb.txt\"\n",
+        "TARGET_SIZE = 5_000_000  # 5 MB\n",
+        "\n",
+        "characters = string.ascii_letters + string.digits\n",
+        "\n",
+        "with open(FILE_NAME, \"w\", encoding=\"ascii\") as file:\n",
+        "    current_size = 0\n",
+        "\n",
+        "    while current_size < TARGET_SIZE:\n",
+        "        # Generate a random line between 50 and 100 characters\n",
+        "        length = random.randint(50, 100)\n",
+        "        random_string = ''.join(random.choices(characters, k=length))\n",
+        "\n",
+        "        # Include the newline character\n",
+        "        line = random_string + \"\\n\"\n",
+        "        line_size = len(line.encode(\"ascii\"))\n",
+        "\n",
+        "        # Don't exceed the requested file size\n",
+        "        remaining = TARGET_SIZE - current_size\n",
+        "\n",
+        "        if line_size <= remaining:\n",
+        "            file.write(line)\n",
+        "            current_size += line_size\n",
+        "        else:\n",
+        "            # Fill the remaining bytes with a final line\n",
+        "            if remaining > 0:\n",
+        "                file.write(\"A\" * (remaining - 1) + \"\\n\")\n",
+        "                current_size += remaining\n",
+        "\n",
+        "print(f\"Created: {FILE_NAME}\")\n",
+        "print(f\"File size: {current_size:,} bytes\")\n",
+        "print(f\"File size: {current_size / 1_000_000:.2f} MB\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "zRYO4mi8lRcj",
+        "outputId": "1a9b55cf-bdbe-4b6a-9916-3a29bdd2aa4a"
+      },
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Created: random_strings_5mb.txt\n",
+            "File size: 5,000,000 bytes\n",
+            "File size: 5.00 MB\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Q3. Create 10 files that contains multiple lines of random strings and file size of each file must be 5 MB."
+      ],
+      "metadata": {
+        "id": "qTvR57DOlfLg"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import random\n",
+        "import string\n",
+        "import os\n",
+        "\n",
+        "NUM_FILES = 10\n",
+        "FILE_SIZE = 5_000_000  # 5 MB\n",
+        "OUTPUT_DIR = \"random_files\"\n",
+        "\n",
+        "characters = string.ascii_letters + string.digits\n",
+        "\n",
+        "os.makedirs(OUTPUT_DIR, exist_ok=True)\n",
+        "\n",
+        "for file_number in range(1, NUM_FILES + 1):\n",
+        "    filename = os.path.join(\n",
+        "        OUTPUT_DIR,\n",
+        "        f\"random_strings_{file_number}.txt\"\n",
+        "    )\n",
+        "\n",
+        "    current_size = 0\n",
+        "\n",
+        "    with open(filename, \"w\", encoding=\"ascii\") as file:\n",
+        "        while current_size < FILE_SIZE:\n",
+        "            # Random line length\n",
+        "            length = random.randint(50, 100)\n",
+        "\n",
+        "            random_string = ''.join(\n",
+        "                random.choices(characters, k=length)\n",
+        "            )\n",
+        "\n",
+        "            line = random_string + \"\\n\"\n",
+        "            line_size = len(line.encode(\"ascii\"))\n",
+        "\n",
+        "            remaining = FILE_SIZE - current_size\n",
+        "\n",
+        "            if line_size <= remaining:\n",
+        "                file.write(line)\n",
+        "                current_size += line_size\n",
+        "            else:\n",
+        "                # Fill the remaining bytes exactly\n",
+        "                if remaining > 1:\n",
+        "                    file.write(\"A\" * (remaining - 1) + \"\\n\")\n",
+        "                elif remaining == 1:\n",
+        "                    file.write(\"\\n\")\n",
+        "\n",
+        "                current_size += remaining\n",
+        "\n",
+        "    print(\n",
+        "        f\"Created {filename}: \"\n",
+        "        f\"{os.path.getsize(filename):,} bytes\"\n",
+        "    )\n",
+        "\n",
+        "print(\"\\nDone! Created 10 files, each exactly 5 MB.\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "VaCwMry4lhIy",
+        "outputId": "17bc9f55-969d-44b6-9b4e-bb2f93c03726"
+      },
+      "execution_count": 5,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Created random_files/random_strings_1.txt: 5,000,000 bytes\n",
+            "Created random_files/random_strings_2.txt: 5,000,000 bytes\n",
+            "Created random_files/random_strings_3.txt: 5,000,000 bytes\n",
+            "Created random_files/random_strings_4.txt: 5,000,000 bytes\n",
+            "Created random_files/random_strings_5.txt: 5,000,000 bytes\n",
+            "Created random_files/random_strings_6.txt: 5,000,000 bytes\n",
+            "Created random_files/random_strings_7.txt: 5,000,000 bytes\n",
+            "Created random_files/random_strings_8.txt: 5,000,000 bytes\n",
+            "Created random_files/random_strings_9.txt: 5,000,000 bytes\n",
+            "Created random_files/random_strings_10.txt: 5,000,000 bytes\n",
+            "\n",
+            "Done! Created 10 files, each exactly 5 MB.\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
